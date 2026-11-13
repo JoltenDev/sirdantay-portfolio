@@ -6,6 +6,14 @@
     --tags-font-color: #FD8A38;
 }
 
+[data-theme="dark"] {
+  --primary-color: #1F1812;
+  --secondary-color: #2B2119;
+  --tertiary-color: #382B20;
+  --default-font-color: #FEE0BE;
+  --tags-font-color: #FF9E58;
+}
+
 body {
     background-color: var(--primary-color);
     font-family: Arial, Helvetica, sans-serif;
@@ -28,6 +36,11 @@ img:hover {
 
 img:active {
     transform: scale(0.75); 
+}
+
+button {
+    background: none;
+    border: none;
 }
 
 header {
@@ -163,6 +176,13 @@ article.project-cover {
     object-fit: cover;
 }
 
+#theme-toggle {
+    position: fixed;
+    top: 0;
+    left: 1;
+    right: 0;
+}
+
 #xsmall-screen {
     display: none;
     text-align: center;
@@ -185,6 +205,8 @@ article.project-cover {
     nav.cover {
         background-color: var(--secondary-color);
         border-color: var(--tertiary-color);
+
+        border-radius: 0 0 8px;
     }
 
     section {
