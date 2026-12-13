@@ -119,15 +119,14 @@ address {
     gap: 12px;
 }
 
-article.project-cover {
-    background-color: var(--primary-color);
-    border-color: #ddd;
-}
-
 .project-cover {
     border: 1px solid;
     border-radius: 8px;
     box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+
+    background-color: var(--primary-color);
+    border-color: #ddd;
+
     margin-bottom: 25px;
     padding: 15px;
 
