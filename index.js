@@ -1,4 +1,39 @@
 const toggleBtn = document.getElementById('theme-toggle');
+const projectTabs = document.querySelectorAll('.project-tab');
+
+function selectProject(selectedTab) {
+  projectTabs.forEach(tab => {
+    const isActive = tab === selectedTab;
+    const panel = document.getElementById(tab.getAttribute('aria-controls'));
+    const video = panel.querySelector('video');
+
+    tab.classList.toggle('active', isActive);
+    tab.setAttribute('aria-selected', isActive);
+    tab.tabIndex = isActive ? 0 : -1;
+    panel.hidden = !isActive;
+
+    if (video) {
+      if (isActive) video.play().catch(() => {});
+      else video.pause();
+    }
+  });
+}
+
+projectTabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => selectProject(tab));
+
+  tab.addEventListener('keydown', e => {
+    let next;
+    
+    if (e.key === 'ArrowRight') next = projectTabs[(i + 1) % projectTabs.length];
+    if (e.key === 'ArrowLeft') next = projectTabs[(i - 1 + projectTabs.length) % projectTabs.length];
+
+    if (next) { 
+      next.focus(); 
+      selectProject(next); 
+    }
+  });
+});
 
 // TOGGLE BUTTON
 toggleBtn.addEventListener('click', () => {
@@ -10,14 +45,4 @@ toggleBtn.addEventListener('click', () => {
   } else {
     html.setAttribute('data-theme', 'dark');
   }
-});
-
-// SCROLL REVEAL ANIMATION (FADE IN EFFECT)
-ScrollReveal().reveal('.project-cover', {
-  delay: 200,
-  distance: '50px',
-  duration: 1000,
-  origin: 'bottom',
-  easing: 'ease-in-out',
-  reset: false
 });

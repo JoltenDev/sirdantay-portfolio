@@ -176,6 +176,56 @@ article.project-cover {
     object-fit: cover;
 }
 
+.project-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.project-tab {
+    padding: 0.5rem 1.25rem;
+
+    background: transparent;
+
+    border: 2px solid currentColor;
+    border-radius: 4px;
+    opacity: 0.65;
+
+    cursor: pointer;
+    transition: opacity 0.2s, background 0.2s, transform 0.2s;
+}
+
+.project-tab:hover { 
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+.project-tab.active {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.project-tab:focus-visible { 
+    outline: 3px solid currentColor; 
+    outline-offset: 3px; 
+}
+
+.project-cover[hidden] { 
+    display: none;
+}
+
+.project-cover:not([hidden]) {
+    animation: project-in 0.5s ease-out;
+}
+
+@keyframes project-in {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: none; }
+}
+
 #theme-toggle {
     position: fixed;
     top: 0;

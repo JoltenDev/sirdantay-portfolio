@@ -13,7 +13,7 @@ Welcome to the repository for my personal portfolio website! This site showcases
 - **Game Dev & Networking:** Unity, Netcode for GameObjects, Unity Services
 - **Version Control:** Git, GitHub
 
-## 📬 Contact
+## Contact
 
 - **Email:** [dantayworks@gmail.com](mailto:dantayworks@gmail.com)
 - **LinkedIn:** [linkedin.com/in/dantayhawkins](https://www.linkedin.com/in/dantayhawkins/)
